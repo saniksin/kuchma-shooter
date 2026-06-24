@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# uv / venv
+.venv/
+
+# Игровые данные (создаются локально при игре)
+record.txt
+
+# IDE
+.vscode/
+.idea/
