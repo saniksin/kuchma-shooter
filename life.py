@@ -13,7 +13,7 @@ class Live(Ship):
         # Загрузка изображения жизни (лицо Кучмы с прозрачным фоном).
         raw = pygame.image.load("images/yurii_kuchma.png").convert_alpha()
         w, h = raw.get_size()
-        scale = min(45 / w, 55 / h)
+        scale = min(90 / w, 108 / h)
         self.image = pygame.transform.smoothscale(raw, (int(w * scale), int(h * scale)))
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()

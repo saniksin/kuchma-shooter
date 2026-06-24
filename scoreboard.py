@@ -69,7 +69,7 @@ class Scoreboard():
         self.ships = Group()
         for ship_number in range(self.stats.ships_left):
             ship = Live(self.ai_settings, self.screen)
-            ship.rect.x = 10 + ship_number * ship.rect.width
+            ship.rect.x = 10 + ship_number * int(ship.rect.width * 0.6)
             ship.rect.y = 10
             self.ships.y = 10
             self.ships.add(ship)

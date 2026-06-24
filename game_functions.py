@@ -37,28 +37,41 @@ def check_keyup_events(event, ship):
     elif event.key == pygame.K_DOWN:
         ship.moving_down = False
 
-def check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets):
+#Заголовок окна для каждого режима.
+MODE_CAPTIONS = {
+    1: "Yurii Kuchma | Nest JS",
+    2: "Yurii Kuchma | Долар по 80 грн",
+    3: "Yurii Kuchma | Студенти-прогульники",
+}
+
+
+def check_events(ai_settings, screen, stats, sb, buttons, ship, aliens, bullets):
     """Обрабатывает нажатия клавиш и события мыши."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             sys.exit()
         elif event.type == pygame.MOUSEBUTTONDOWN:
             mouse_x, mouse_y = pygame.mouse.get_pos()
-            check_play_button(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets, mouse_x, mouse_y)
+            check_play_button(ai_settings, screen, stats, sb, buttons, ship, aliens, bullets, mouse_x, mouse_y)
         elif event.type == pygame.KEYDOWN:
             check_keydown_events(event, ai_settings, screen, stats, ship, bullets)
         elif event.type == pygame.KEYUP:
             check_keyup_events(event, ship)
 
-def check_play_button(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets, mouse_x, mouse_y):
-    """Запускает новую игру при нажатии кнопки Play"""
-    button_clicked = play_button.rect.collidepoint(mouse_x, mouse_y)
-    if button_clicked and not stats.game_active:
-        #Сброс игровых настроек
-        ai_settings.initialize_dynamic_settings()
-        #Указатель мыши скрывается
-        pygame.mouse.set_visible(False)
-        if play_button.rect.collidepoint(mouse_x, mouse_y):
+def check_play_button(ai_settings, screen, stats, sb, buttons, ship, aliens, bullets, mouse_x, mouse_y):
+    """Запускает новую игру при нажатии кнопки выбора режима."""
+    if stats.game_active:
+        return
+    #Определяем, по какой кнопке режима кликнули.
+    for button in buttons:
+        if button.rect.collidepoint(mouse_x, mouse_y):
+            #Запоминаем выбранный режим и меняем заголовок окна.
+            ai_settings.game_mode = button.mode
+            pygame.display.set_caption(MODE_CAPTIONS.get(button.mode, "Yurii Kuchma"))
+            #Сброс игровых настроек
+            ai_settings.initialize_dynamic_settings()
+            #Указатель мыши скрывается
+            pygame.mouse.set_visible(False)
             stats.reset_stats()
             stats.game_active = True
             #Сброс изображений счетов и уровня
@@ -72,9 +85,10 @@ def check_play_button(ai_settings, screen, stats, sb, play_button, ship, aliens,
             #Cоздание нового флота и размещение корабля в центре.
             create_fleet(ai_settings, screen, ship, aliens)
             ship.center_ship()
+            break
     
 
-def update_screen(ai_settings, screen, stats, sb, ship, aliens, bullets, play_button, live):
+def update_screen(ai_settings, screen, stats, sb, ship, aliens, bullets, buttons, live):
     """Обновляет изображения на экране и отображает новый экран."""
     #При каждом переходе цикла перерисовыется экран.
     screen.fill(ai_settings.bg_color)
@@ -84,9 +98,10 @@ def update_screen(ai_settings, screen, stats, sb, ship, aliens, bullets, play_bu
     ship.blitme()
     aliens.draw(screen)
     sb.show_score()
-    #Кнопка Play отображается в том случае, если игра неактивна.
+    #Меню выбора режима отображается, пока игра неактивна.
     if not stats.game_active:
-        play_button.draw_button()
+        for button in buttons:
+            button.draw_button()
     #Отображение последнего прорисованного экрана.
     pygame.display.flip()
 

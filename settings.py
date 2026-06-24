@@ -7,7 +7,10 @@ class Settings():
         self.screen_width = 1200
         self.screen_height = 800
         self.bg_color = (0, 255, 0)
-        
+
+        #Режим игры: 1 = NestJS, 2 = Долар по 80 грн, 3 = Студенти-прогульники
+        self.game_mode = 1
+
         #Настройки корабля
         self.ship_limit = 3
 

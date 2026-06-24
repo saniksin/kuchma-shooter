@@ -14,9 +14,13 @@ def run_game():
     ai_settings = Settings()
     screen = pygame.display.set_mode(
         (ai_settings.screen_width, ai_settings.screen_height)) 
-    pygame.display.set_caption("Yurii Kuchma | Nest JS")
-    #Создание кнопки Play.
-    play_button = Button(ai_settings, screen, "Играть")
+    pygame.display.set_caption("Yurii Kuchma | Выбор режима")
+    #Меню выбора режима: три кнопки, каждая запускает свой режим.
+    buttons = [
+        Button(ai_settings, screen, "1. NestJS", -85, mode=1),
+        Button(ai_settings, screen, "2. Долар по 80 грн", 0, mode=2),
+        Button(ai_settings, screen, "3. Студенти-прогульники", 85, mode=3),
+    ]
     #Cоздание экземпляра для хранения игровой статистики
     stats = GameStats(ai_settings)
     sb = Scoreboard(ai_settings, screen, stats)
@@ -32,7 +36,7 @@ def run_game():
     #Запуск основного цикла игры.
     while True:
         #Отслеживание событий клавиатуры и мыши.
-        gf.check_events(ai_settings, screen, stats, sb, play_button, ship, aliens, bullets)
+        gf.check_events(ai_settings, screen, stats, sb, buttons, ship, aliens, bullets)
         if stats.game_active:
             ship.update()
             #Обновление и удаление пуль
@@ -42,7 +46,7 @@ def run_game():
             #При каждом проходе цикла перерисовыется экран.
             #Отображение последнего прорисованого экрана.
         gf.update_screen(ai_settings, screen, stats, sb, ship, aliens,
-                              bullets, play_button, live)
+                              bullets, buttons, live)
         
 
 run_game()
