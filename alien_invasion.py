@@ -1,3 +1,8 @@
+import os
+#Звук в игре не используется. В WSL2/без звуковой карты ALSA долго ищет
+#устройство и тормозит запуск — отключаем аудио-драйвер заранее.
+os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+
 import pygame
 from settings import Settings
 from ship import Ship
